@@ -15,6 +15,7 @@ const PropertySchema = Yup.object().shape({
     name: Yup.string().required('Property Name is required').min(5, 'Too short'),
     location: Yup.string().required('Location is required'),
     description: Yup.string().required('Description is required').min(20, 'Please provide more details'),
+    image: Yup.string().url('Invalid URL format').required('Image URL is required'),
 });
 
 const Properties = () => {
@@ -119,7 +120,7 @@ const Properties = () => {
                         )}
 
                         <Formik
-                            initialValues={{ name: '', location: '', description: '' }}
+                            initialValues={{ name: '', location: '', description: '', image: '' }}
                             validationSchema={PropertySchema}
                             onSubmit={handleSubmit}
                         >
@@ -165,6 +166,27 @@ const Properties = () => {
                                             />
                                             <ErrorMessage
                                                 name="location"
+                                                component="div"
+                                                className="text-red-500 text-xs font-medium flex items-center mt-1"
+                                            />
+                                        </div>
+                                        {/* Image URL */}
+                                        <div className="space-y-2">
+                                            <Label htmlFor="image" className="text-sm font-semibold text-gray-700 flex items-center">
+                                                <Plus className="mr-2 h-4 w-4 text-indigo-600" />
+                                                Property Image URL
+                                            </Label>
+                                            <Input
+                                                id="image"
+                                                placeholder="e.g. https://images.unsplash.com/..."
+                                                {...getFieldProps('image')}
+                                                className={`transition-all duration-200 ${errors.image && touched.image
+                                                        ? "border-red-500 focus:ring-red-500"
+                                                        : "focus:ring-indigo-500 focus:border-indigo-500"
+                                                    }`}
+                                            />
+                                            <ErrorMessage
+                                                name="image"
                                                 component="div"
                                                 className="text-red-500 text-xs font-medium flex items-center mt-1"
                                             />
@@ -244,6 +266,7 @@ const Properties = () => {
                         <Table>
                             <TableHeader>
                                 <TableRow className="bg-gray-50">
+                                    <TableHead className="font-semibold text-gray-700">Image</TableHead>
                                     <TableHead className="w-[300px] font-semibold text-gray-700">Name</TableHead>
                                     <TableHead className="font-semibold text-gray-700">Location</TableHead>
                                     <TableHead className="font-semibold text-gray-700">Status</TableHead>
@@ -253,6 +276,15 @@ const Properties = () => {
                             <TableBody>
                                 {properties.map((property) => (
                                     <TableRow key={property._id || property.id} className="hover:bg-gray-50 transition-colors">
+                                        <TableCell>
+                                            <div className="w-12 h-12 rounded-lg overflow-hidden border border-gray-100">
+                                                <img 
+                                                    src={property.coverImage || property.image || "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb"} 
+                                                    alt={property.name}
+                                                    className="w-full h-full object-cover"
+                                                />
+                                            </div>
+                                        </TableCell>
                                         <TableCell className="font-medium text-gray-900">{property.name}</TableCell>
                                         <TableCell className="text-gray-600">{property.location}</TableCell>
                                         <TableCell>

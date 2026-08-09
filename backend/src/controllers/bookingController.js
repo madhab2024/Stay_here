@@ -111,24 +111,29 @@ exports.getMyBookings = async (req, res, next) => {
     try {
         const bookings = await Booking.find({ userId: req.user.id })
             .populate({
-                path: 'propertyId',
-                select: 'name location description image' // Ensure image/description in Property model if needed
+                path: 'propertyId'
             })
             .populate({
                 path: 'roomId',
-                select: 'type basePrice'
+                select: 'type basePrice image'
             })
             .sort({ createdAt: -1 });
 
-        // Transform response to match frontend expectations if necessary
-        // or just return clean data. Use map if specific structure needed.
+        // Debug log to see property data
+        if (bookings.length > 0 && bookings[0].propertyId) {
+            console.log('DEBUG - Property Keys:', Object.keys(bookings[0].propertyId.toObject ? bookings[0].propertyId.toObject() : bookings[0].propertyId));
+            console.log('DEBUG - Room image:', bookings[0].roomId ? bookings[0].roomId.image : 'no room');
+        }
+
         const formattedBookings = bookings.map(b => ({
             id: b._id,
             propertyName: b.propertyId ? b.propertyId.name : 'Unknown Property',
             location: b.propertyId ? b.propertyId.location : 'Unknown Location',
             roomType: b.roomId ? b.roomId.type : 'Unknown Room',
             price: b.totalPrice,
-            image: b.propertyId ? b.propertyId.image : null, // Add image field to Property model if missing
+            image: (b.roomId && b.roomId.image) || (b.propertyId && (b.propertyId.coverImage || b.propertyId.image || b.propertyId.cover_image)) || null, 
+            propertyImage: b.propertyId ? (b.propertyId.coverImage || b.propertyId.image || b.propertyId.cover_image) : null,
+            testImage: "https://images.unsplash.com/photo-1551882547-ff43c61f3c33", 
             dates: {
                 checkIn: b.checkIn.toISOString().split('T')[0],
                 checkOut: b.checkOut.toISOString().split('T')[0]
@@ -159,7 +164,7 @@ exports.getOwnerBookings = async (req, res, next) => {
         const bookings = await Booking.find({ propertyId: { $in: propertyIds } })
             .populate('userId', 'email') // Get customer info
             .populate('roomId', 'type')
-            .populate('propertyId', 'name')
+            .populate('propertyId', 'name coverImage image')
             .sort({ createdAt: -1 });
 
         // Group by property (optional, but requested "Overview")
@@ -170,6 +175,7 @@ exports.getOwnerBookings = async (req, res, next) => {
         const formattedBookings = bookings.map(b => ({
             id: b._id,
             propertyName: b.propertyId ? b.propertyId.name : 'Unknown',
+            propertyImage: b.propertyId ? (b.propertyId.coverImage || b.propertyId.image || b.propertyId.cover_image || b.propertyId.imageUrl) : null,
             customerEmail: b.userId ? b.userId.email : 'Unknown',
             roomType: b.roomId ? b.roomId.type : 'Unknown',
             price: b.totalPrice,

@@ -5,7 +5,7 @@ const { Property } = require('../models');
 // @access  Private (Owner)
 exports.createProperty = async (req, res, next) => {
     try {
-        const { name, location, description, policies, amenities, rules } = req.body;
+        const { name, location, description, policies, amenities, rules, coverImage, image } = req.body;
 
         const property = await Property.create({
             ownerId: req.user.id,
@@ -15,6 +15,8 @@ exports.createProperty = async (req, res, next) => {
             policies,
             amenities,
             rules,
+            coverImage: coverImage || image,
+            image: image || coverImage,
             status: 'pending'
         });
 

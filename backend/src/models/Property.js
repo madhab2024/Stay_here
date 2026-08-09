@@ -55,6 +55,9 @@ const propertySchema = new mongoose.Schema({
     coverImage: {
         type: String
     },
+    image: {
+        type: String
+    },
     amenities: [{
         type: String
     }],
@@ -70,7 +73,8 @@ const propertySchema = new mongoose.Schema({
 }, {
     timestamps: true,
     toJSON: { virtuals: true },
-    toObject: { virtuals: true }
+    toObject: { virtuals: true },
+    strict: false
 });
 
 // Reverse populate with virtuals

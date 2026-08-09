@@ -29,6 +29,9 @@ const roomSchema = new mongoose.Schema({
     amenities: [{
         type: String
     }],
+    image: {
+        type: String
+    },
     extraCharges: {
         extraBed: { type: Number, default: 0 },
         cleaningFee: { type: Number, default: 0 }
