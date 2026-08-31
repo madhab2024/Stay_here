@@ -32,6 +32,20 @@ const bookingSchema = new mongoose.Schema({
     },
     totalPrice: {
         type: Number
+    },
+    paymentStatus: {
+        type: String,
+        enum: ['pending', 'paid','failed'],
+        default: 'pending'
+    },
+    razorpayOrderId: {
+        type: String
+    },
+    razorpayPaymentId: {
+        type: String
+    },
+    razorpaySignature: {
+        type: String
     }
 }, {
     timestamps: true

@@ -13,7 +13,7 @@ const adminRoutes = require('./routes/admin');
 const reviewRoutes = require('./routes/reviews');
 const activityRoutes = require('./routes/activity.routes');
 const errorHandler = require('./middlewares/error');
-
+const paymentRoutes = require('./routes/payment');
 const app = express();
 
 // Set trust proxy for rate limiting (especially if behind a load balancer/reverse proxy)
@@ -89,6 +89,7 @@ app.use('/api/rooms', require('./routes/roomUpdates'));
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/activity', activityRoutes);
+app.use('/api/payments', paymentRoutes);
 
 // Global Error Handler
 app.use(errorHandler);

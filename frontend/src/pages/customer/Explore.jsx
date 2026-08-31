@@ -216,12 +216,12 @@ const Explore = () => {
             <div className="w-full relative z-[150] mb-8" ref={datePickerRef}>
                 <div className="flex flex-col md:flex-row bg-white rounded-3xl md:rounded-full md:items-center p-2 shadow-sm border border-gray-200 min-h-[5rem] md:h-20 gap-1 md:gap-0 relative">
                   
-                  {/* Location */}
+                  {/* Search Input */}
                   <div className="relative w-full md:w-auto flex-[1.5] flex flex-col justify-center px-6 py-3 md:py-0 md:h-full border-b md:border-b-0 border-gray-200 rounded-2xl md:rounded-full bg-orange-50 hover:bg-orange-100/50 transition-colors">
-                    <label className="text-[11px] font-bold tracking-wider text-orange-600 mb-1 uppercase">Location</label>
+                    <label className="text-[11px] font-bold tracking-wider text-orange-600 mb-1 uppercase">Search</label>
                     <input
                       type="text"
-                      placeholder="Where are you going?"
+                      placeholder="Location or Property name..."
                       value={searchLoc}
                       onFocus={() => setActivePopup('location')}
                       onChange={(e) => {
@@ -235,16 +235,18 @@ const Explore = () => {
                               setActivePopup(null);
                           }
                       }}
-                      className="w-full outline-none text-gray-900 font-bold text-base md:text-lg placeholder-orange-300 bg-transparent capitalize tracking-tight"
+                      className="w-full outline-none text-gray-900 font-bold text-base md:text-lg placeholder-orange-300 bg-transparent tracking-tight"
                     />
 
                     {/* Autocomplete Dropdown */}
                     {activePopup === 'location' && (
                         <div className="absolute top-full left-0 mt-3 w-full md:w-[320px] bg-white rounded-3xl shadow-[0_12px_40px_rgb(0,0,0,0.12)] border border-gray-100 z-50 p-4 max-h-[340px] overflow-y-auto">
-                            <h3 className="text-xs font-bold text-gray-400 tracking-wider uppercase mb-3 pl-2">Popular Destinations</h3>
-                            {uniqueLocations.filter(loc => loc.toLowerCase().includes(searchLoc.toLowerCase())).slice(0, 6).map((loc, idx) => (
+                            <h3 className="text-xs font-bold text-gray-400 tracking-wider uppercase mb-3 pl-2">Suggestions</h3>
+                            
+                            {/* Destinations */}
+                            {uniqueLocations.filter(loc => loc.toLowerCase().includes(searchLoc.toLowerCase())).slice(0, 4).map((loc, idx) => (
                                 <div 
-                                    key={idx}
+                                    key={`loc-${idx}`}
                                     className="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-2xl cursor-pointer transition-colors"
                                     onClick={() => { 
                                         setSearchLoc(loc);
@@ -258,8 +260,31 @@ const Explore = () => {
                                     <span className="font-bold text-gray-800 text-base">{loc}</span>
                                 </div>
                             ))}
-                            {uniqueLocations.filter(loc => loc.toLowerCase().includes(searchLoc.toLowerCase())).length === 0 && (
-                                <div className="p-4 text-center text-gray-500 font-medium">No destinations found.</div>
+                            
+                            {/* Properties */}
+                            {properties.filter(p => p.name?.toLowerCase().includes(searchLoc.toLowerCase())).slice(0, 4).map((p, idx) => (
+                                <div 
+                                    key={`prop-${idx}`}
+                                    className="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-2xl cursor-pointer transition-colors"
+                                    onClick={() => { 
+                                        setSearchLoc(p.name);
+                                        setAppliedSearchLoc(p.name); 
+                                        setActivePopup(null); 
+                                    }}
+                                >
+                                    <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center shrink-0">
+                                        <Star size={18} className="text-indigo-500" />
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <span className="font-bold text-gray-800 text-sm truncate max-w-[200px]">{p.name}</span>
+                                        <span className="text-[10px] text-gray-500 uppercase tracking-wider">Property</span>
+                                    </div>
+                                </div>
+                            ))}
+
+                            {uniqueLocations.filter(loc => loc.toLowerCase().includes(searchLoc.toLowerCase())).length === 0 && 
+                             properties.filter(p => p.name?.toLowerCase().includes(searchLoc.toLowerCase())).length === 0 && (
+                                <div className="p-4 text-center text-gray-500 font-medium">No results found.</div>
                             )}
                         </div>
                     )}

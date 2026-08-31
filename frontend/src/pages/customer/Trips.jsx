@@ -61,11 +61,10 @@ const Trips = () => {
           <div key={booking.id} className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col">
             <div className="relative h-48">
               <img
-                src={booking.testImage || booking.image || booking.propertyImage || "https://images.unsplash.com/photo-1501785888041-af3ef285b470"}
+                src={booking.image || booking.propertyImage || "https://images.unsplash.com/photo-1501785888041-af3ef285b470"}
                 alt={booking.propertyName}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-0 left-0 bg-black/50 text-white text-[8px] truncate w-full p-1">{booking.image || 'no image field'}</div>
               <div className="absolute top-3 right-3">
                 <span className="px-2 py-1 bg-white/90 backdrop-blur-sm text-xs font-bold text-indigo-700 rounded uppercase tracking-wide">
                   Booked
