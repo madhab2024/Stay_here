@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Roof shape -->
+  <polyline points="5,52 50,10 95,52" stroke="#FF405A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Chimney -->
+  <rect x="67" y="22" width="9" height="18" rx="2" fill="#FF405A"/>
+  <!-- Location pin body -->
+  <path d="M50 42 C33 42 23 54 23 64 C23 78 50 96 50 96 C50 96 77 78 77 64 C77 54 67 42 50 42Z" fill="#FF405A"/>
+  <!-- Location pin hole -->
+  <circle cx="50" cy="63" r="10" fill="white"/>
+</svg>

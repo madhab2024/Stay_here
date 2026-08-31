@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { createBooking } from '../../api/bookingApi';
 import { ChevronLeft, Check, ShieldCheck, MapPin, Users, Calendar, Info, Minus, Plus } from 'lucide-react';
+import SEO from '../../components/SEO';
 
 const Booking = () => {
     const location = useLocation();
@@ -153,6 +154,34 @@ const Booking = () => {
     const taxes = Math.floor(roomTotal * 0.18); // 18% GST typical
     const grandTotal = roomTotal + taxes;
 
+    const schemaData = {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        "name": property.name,
+        "description": property.description || `Book your stay at ${property.name} located in ${property.location}`,
+        "image": property.coverImage || property.image,
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": property.location
+        },
+        "priceRange": `₹${basePrice}`,
+        "telephone": property.contact || "",
+        ...(property.rating && {
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": property.rating,
+                "reviewCount": property.reviewCount || 1
+            }
+        }),
+        "offers": {
+            "@type": "Offer",
+            "name": room.type,
+            "price": basePrice,
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock"
+        }
+    };
+
     const handleConfirmBooking = async (e) => {
         e.preventDefault();
         setError('');
@@ -264,8 +293,30 @@ const Booking = () => {
         }
     };
 
+    const aeoFaqs = [
+        {
+            question: `What are the ground rules for staying at ${property.name}?`,
+            answer: "Guests are required to follow house rules and treat the Host's home like their own."
+        },
+        {
+            question: `How many guests are allowed in the ${room.type}?`,
+            answer: `The ${room.type} allows up to ${room.capacity?.total || 2} guests.`
+        },
+        {
+            question: `What is the price per night for the ${room.type} at ${property.name}?`,
+            answer: `The base price for the ${room.type} is ₹${basePrice} per night, subject to applicable taxes and fees.`
+        }
+    ];
+
 return (
     <div className="bg-gray-50 min-h-screen pb-24">
+        <SEO 
+            title={`Book ${property.name} - ${room.type}`} 
+            description={`Book your stay at ${property.name} in ${property.location}. Enjoy a comfortable ${room.type} for ₹${basePrice}/night.`}
+            image={property.coverImage || property.image}
+            schema={schemaData}
+            faq={aeoFaqs}
+        />
         {/* Simple Header */}
         <div className="bg-white border-b border-gray-200 sticky top-0 z-30">
             <div className="max-w-6xl mx-auto px-4 py-4 flex items-center gap-4">
