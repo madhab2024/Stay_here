@@ -1,12 +1,14 @@
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from './useAuth';
 
 const ProtectedRoute = ({ allowedRoles }) => {
     const { user, role } = useAuth();
+    const location = useLocation();
 
     // 1. Check if user is logged in
     if (!user) {
-        return <Navigate to="/login" replace />;
+        // Pass current location so Login can redirect back after successful login
+        return <Navigate to="/login" state={{ from: location }} replace />;
     }
 
     // 2. Check for role-based access

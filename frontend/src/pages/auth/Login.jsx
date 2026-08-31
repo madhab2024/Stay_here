@@ -44,7 +44,7 @@ const Login = () => {
 
       login(loggedInUser, token, assignedRole);
 
-      const from = location.state?.from?.pathname;
+      const from = location.state?.from?.pathname || location.state?.from;
       if (from) {
         navigate(from, { replace: true });
       } else {
@@ -54,7 +54,16 @@ const Login = () => {
       }
     } catch (err) {
       console.error('Google login failed:', err);
-      setError(err.response?.data?.message || 'Google authentication failed');
+      // Handle specific Firebase errors gracefully
+      if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
+        setError('Sign-in was cancelled. Please try again.');
+      } else if (err.code === 'auth/popup-blocked') {
+        setError('Popup was blocked by your browser. Please allow popups for this site.');
+      } else if (err.code === 'auth/network-request-failed') {
+        setError('Network error. Please check your connection and try again.');
+      } else {
+        setError(err.response?.data?.message || 'Google authentication failed. Please try again.');
+      }
     } finally {
       hideLoader();
     }
