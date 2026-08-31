@@ -178,7 +178,7 @@ const Booking = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const orderRes = await fetch('http://localhost:5000/api/payments/create-order', {
+            const orderRes = await fetch(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}/api/payments/create-order`, {
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json',
@@ -198,7 +198,7 @@ const Booking = () => {
                 handler: async function (response) {
                     try {
                         const token = localStorage.getItem('token');
-                        const verifyRes = await fetch('http://localhost:5000/api/payments/verify', {
+                        const verifyRes = await fetch(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}/api/payments/verify`, {
                             method: 'POST',
                             headers: { 
                                 'Content-Type': 'application/json',
