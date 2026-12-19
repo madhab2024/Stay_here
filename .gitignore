@@ -50,10 +50,9 @@ Thumbs.db
 
 # Environment
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+!**/.env.example
 
 # Data
 *.csv
